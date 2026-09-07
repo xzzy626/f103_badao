@@ -1,0 +1,26 @@
+# ===== 暂不纳入本仓库的子模块(后续再单独提交/拉取) =====
+# LVGL 9 源码(带 .git,单独管理)
+/lvgl/
+# Editor UI 工程(带 .git,单独管理)
+/ui/
+# CubeMX 生成的中间件源码(FreeRTOS/FatFs 核心,Generate 可再生)
+/Middlewares/
+
+# ===== CubeMX 生成缓存(每次 Generate 重新生成,不入库) =====
+.mxproject
+
+# ===== CMake 构建产物 =====
+/build/
+/build-*/
+*.o
+*.a
+*.elf
+*.hex
+*.bin
+*.map
+/build_*.log
+
+# ===== VSCode(ST 扩展)/工具配置 =====
+.vscode/
+.clangd
+.settings/
