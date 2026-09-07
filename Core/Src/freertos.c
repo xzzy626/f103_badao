@@ -71,7 +71,9 @@ void MX_FREERTOS_Init(void); /* (MISRA C 2004 rule 8.1) */
   */
 void MX_FREERTOS_Init(void) {
   /* USER CODE BEGIN Init */
-
+  /* 建 LVGLTask（App/app_main.c）。worker 线程由 ui_init() 内部创建，别再单独建。 */
+  extern void app_tasks_create(void);
+  app_tasks_create();
   /* USER CODE END Init */
 
   /* USER CODE BEGIN RTOS_MUTEX */

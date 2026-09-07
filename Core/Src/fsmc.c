@@ -54,14 +54,14 @@ void MX_FSMC_Init(void)
   hsram3.Init.WaitSignalPolarity = FSMC_WAIT_SIGNAL_POLARITY_LOW;
   hsram3.Init.WrapMode = FSMC_WRAP_MODE_DISABLE;
   hsram3.Init.WaitSignalActive = FSMC_WAIT_TIMING_BEFORE_WS;
-  hsram3.Init.WriteOperation = FSMC_WRITE_OPERATION_DISABLE;
+  hsram3.Init.WriteOperation = FSMC_WRITE_OPERATION_ENABLE;   /* ★手动改:CubeMX 默认 DISABLE,外接 SRAM 会只读,LVGL 堆(0x68000000)写不进。重生成会丢,复查(mcu_yz.md 坑) */
   hsram3.Init.WaitSignal = FSMC_WAIT_SIGNAL_DISABLE;
   hsram3.Init.ExtendedMode = FSMC_EXTENDED_MODE_DISABLE;
   hsram3.Init.AsynchronousWait = FSMC_ASYNCHRONOUS_WAIT_DISABLE;
   hsram3.Init.WriteBurst = FSMC_WRITE_BURST_DISABLE;
   /* Timing */
   Timing.AddressSetupTime = 0;
-  Timing.AddressHoldTime = 15;
+  Timing.AddressHoldTime = 0;   /* ★手动改:照霸道 bsp_sram(0/0/8);CubeMX 默认 15,重生成会丢 */
   Timing.DataSetupTime = 8;
   Timing.BusTurnAroundDuration = 0;
   Timing.CLKDivision = 16;

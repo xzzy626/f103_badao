@@ -264,5 +264,13 @@ void DMA2_Channel4_5_IRQHandler(void)
 }
 
 /* USER CODE BEGIN 1 */
-
+/* 霸道 LCD 刷屏用 DMA2_Channel1(见 App/bsp_lcd.c 的 lcd_dma_config)。CubeMX 的
+ * MX_DMA_Init 没给该通道开 NVIC、也没生成这个 IRQHandler(只生成 DMA1_Ch2/3、DMA2_Ch4/5),
+ * 手动补在 USER CODE 区(CubeMX 重生成不覆盖)。若日后在 .ioc 里勾上 DMA2 Channel1 中断、
+ * CubeMX 自己生成了同名 handler,记得删掉这份,避免重复定义。 */
+extern DMA_HandleTypeDef hdma_memtomem_dma2_channel1;
+void DMA2_Channel1_IRQHandler(void)
+{
+  HAL_DMA_IRQHandler(&hdma_memtomem_dma2_channel1);
+}
 /* USER CODE END 1 */

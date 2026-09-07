@@ -231,7 +231,10 @@
 /      can be opened simultaneously under file lock control. Note that the file
 /      lock feature is independent of re-entrancy. */
 
-#define _FS_REENTRANT    1  /* 0:Disable or 1:Enable */
+#define _FS_REENTRANT    0  /* 0:Disable or 1:Enable */
+/* ★手动改 1→0:老 R0.11 的 option/syscall.c 用 CMSIS v1 API(osSemaphoreCreate/Wait),
+ * 与本工程 CMSIS-RTOS v2 不匹配会链接错;SD 只被 LVGL 主任务访问,无需 reentrant。
+ * CubeMX 重生成会重置回 1,要复查(mcu_yz.md 常见坑)。 */
 #define _FS_TIMEOUT      1000 /* Timeout period in unit of time ticks */
 #define _SYNC_t          osSemaphoreId_t
 /* The _FS_REENTRANT option switches the re-entrancy (thread safe) of the FatFs
